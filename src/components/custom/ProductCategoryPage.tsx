@@ -97,6 +97,24 @@ export const ProductCategoryPage = ({
           </div>
         </motion.div>
 
+        {getCategorySlug(category.name) ===
+          'electric-hospital-beds-and-mattresses' && (
+          <aside className="mb-8 rounded-xl border border-orange-100 bg-orange-50 px-6 py-5">
+            <h2 className="text-xl font-semibold text-teal-950">
+              Replacing beds for a care facility?
+            </h2>
+            <p className="mt-2 leading-7 text-slate-700">
+              Explore alternative brands with coordinated delivery, assembly,
+              setup, and haul-away for individual or multi-bed projects.
+            </p>
+            <Link
+              href="/facility-bed-replacement"
+              className="mt-3 inline-block font-semibold text-teal-800 underline underline-offset-4"
+            >
+              View facility bed replacement services →
+            </Link>
+          </aside>
+        )}
         {/* Products Grid */}
         {category.products.length > 0 && (
           <motion.div
