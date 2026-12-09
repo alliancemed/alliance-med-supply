@@ -14,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static pages with priorities
   const staticPages: MetadataRoute.Sitemap = [
     {
+      url: `${baseUrl}/facility-bed-replacement`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: baseUrl,
       lastModified: currentDate,
       changeFrequency: 'weekly',

@@ -47,12 +47,12 @@ export const HeroWithBentoGrid = ({
       id={rootId}
       data-component={componentName}
       className={cn(
-        'w-full min-w-0 min-h-[600px] md:min-h-[700px] xl:h-[calc(100vh-8rem)] flex items-center px-4 py-6 md:px-6 md:py-8 xl:px-8 xl:pb-6',
+        'w-full min-w-0 flex flex-col gap-6 px-4 py-6 md:gap-8 md:px-6 md:py-8 xl:px-8 xl:pb-6',
         className
       )}
     >
       {/* Main Layout - Left Content + Right Column */}
-      <div className="w-full h-full flex flex-col xl:flex-row gap-4 md:gap-6">
+      <div className="grid w-full grid-cols-1 gap-4 md:gap-6 xl:grid-cols-[2fr_3fr]">
         {/* LEFT COLUMN - Full Height Content Card (40%) */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 30 }}
@@ -235,7 +235,7 @@ export const HeroWithBentoGrid = ({
               delay: 0.2,
               ease: [0.4, 0.0, 0.2, 1],
             }}
-            className="h-[300px] sm:h-[350px] md:h-[400px] xl:flex-1 xl:h-auto"
+            className="h-[300px] sm:h-[350px] md:h-[400px] xl:h-[360px] xl:shrink-0"
           >
             <div
               ref={vanParallax.ref}
@@ -369,6 +369,54 @@ export const HeroWithBentoGrid = ({
           </motion.div>
         </div>
       </div>
+      <aside
+        aria-label="Medline bed replacement services"
+        className="grid w-full items-center gap-5 rounded-2xl border border-orange-100 bg-orange-50/80 px-6 py-5 text-teal-950 sm:grid-cols-[112px_minmax(0,1fr)] lg:gap-7"
+      >
+        <div className="flex w-28 flex-col items-center gap-3">
+          <Image
+            src="/site-assets/facility-bed-replacement/medline-logo.svg"
+            alt="Medline logo"
+            width={112}
+            height={112}
+            className="h-28 w-full"
+          />
+        </div>
+        <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_144px_minmax(0,1.35fr)] lg:items-center lg:gap-7">
+          <div className="min-w-0">
+            <h2 className="text-xl font-bold leading-tight tracking-tight">
+              MEDLINE BED REPLACEMENT SERVICES
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-700">
+              Alternative brands. Delivery, setup, assembly &amp; haul-away.
+            </p>
+            <p className="mt-1 text-sm leading-6 text-slate-600">
+              Bulk orders and phased replacements for care facilities.
+            </p>
+          </div>
+          <Button
+            asChild
+            className="h-12 w-36 justify-self-start bg-teal-800 px-4 text-white hover:bg-teal-900 lg:justify-self-center"
+          >
+            <Link href="/facility-bed-replacement">View details →</Link>
+          </Button>
+          <div className="border-t border-orange-200 pt-4 lg:border-l lg:border-t-0 lg:py-1 lg:pl-7">
+            <h3 className="text-sm font-semibold text-amber-900">
+              Medline bed recall notice
+            </h3>
+            <p className="mt-1 text-sm leading-6 text-slate-700">
+              Follow current FDA and manufacturer instructions for affected
+              equipment.
+            </p>
+            <Link
+              href="/facility-bed-replacement#recall-information"
+              className="mt-1 inline-block text-sm font-semibold text-teal-900 underline underline-offset-4"
+            >
+              Recall information
+            </Link>
+          </div>
+        </div>
+      </aside>
     </section>
   );
 };
