@@ -134,12 +134,12 @@ export const HeroWithBentoGrid = ({
               </li>
             </ul>
 
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Button
                 variant="default"
                 size="lg"
                 onClick={onPrimaryClick}
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto sm:justify-self-start"
                 asChild
               >
                 <PhoneLink
@@ -159,7 +159,7 @@ export const HeroWithBentoGrid = ({
                 variant="secondary"
                 size="lg"
                 onClick={onSecondaryClick}
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto sm:justify-self-start"
                 asChild
               >
                 <a
