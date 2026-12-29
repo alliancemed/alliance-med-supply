@@ -47,10 +47,14 @@ export const ProductCard = ({
   const defaultCtaText =
     variant === 'category' ? 'Browse Products' : 'View Details';
 
+  const purchaseOnly =
+    data.name === 'PureWick' || data.name === 'PureWick System';
+
   const ariaLabel =
-    variant === 'category'
+    (variant === 'category'
       ? `Browse ${data.name}`
-      : `View details for ${data.name}`;
+      : `View details for ${data.name}`) +
+    (purchaseOnly ? ' — Purchase Only' : '');
 
   const handleKeyDown = (e: KeyboardEvent<HTMLAnchorElement>) => {
     if (e.key === ' ') {
@@ -83,6 +87,11 @@ export const ProductCard = ({
         >
           {/* Hero Image */}
           <div className="relative aspect-[4/3] overflow-hidden">
+            {purchaseOnly && (
+              <Badge className="absolute right-3 top-3 z-10 bg-teal-800 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800">
+                Purchase Only
+              </Badge>
+            )}
             {/* Product Count Badge (Category variant only) */}
             {variant === 'category' &&
               typeof data.productCount === 'number' && (
